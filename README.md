@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TripSync
 
-## Getting Started
+TripSync is a full-stack travel discovery app built with Next.js App Router. It blends AI itinerary generation, community-submitted places, admin moderation, payments, maps, and shareable trip pages.
 
-First, run the development server:
+Tagline: `Sync Your Journey. Discover the Real City.`
+
+## Stack
+
+- Next.js 14 + React 18 + TypeScript
+- Tailwind CSS + local shadcn-style UI primitives
+- NextAuth credentials auth
+- MongoDB + Mongoose
+- Anthropic Claude for itinerary generation with a local fallback
+- Leaflet maps, Recharts, DnD Kit, Razorpay, Cloudinary, Nodemailer
+
+## Main Routes
+
+### Public
+
+- `/`
+- `/explore`
+- `/city/[slug]`
+- `/place/[id]`
+- `/itinerary/generate`
+- `/itinerary/[shareId]`
+- `/about`
+- `/submit`
+- `/backend`
+- `/plus`
+- `/login`
+- `/register`
+- `/forgot-password`
+- `/reset-password`
+- `/payment`
+
+### Authenticated
+
+- `/account`
+- `/account/itineraries`
+- `/account/saved`
+- `/account/submissions`
+
+### Admin
+
+- `/admin`
+- `/admin/places`
+- `/admin/pipeline`
+- `/admin/itineraries`
+- `/admin/users`
+- `/admin/analytics`
+- `/admin/settings`
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local`.
+
+Required for full functionality:
+
+- `MONGODB_URI`
+- `NEXTAUTH_URL`
+- `NEXTAUTH_SECRET`
+- `NEXT_PUBLIC_SITE_URL`
+
+Optional integrations:
+
+- `ANTHROPIC_API_KEY`
+- `ANTHROPIC_MODEL`
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `CLOUDINARY_UPLOAD_FOLDER`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASSWORD`
+- `SMTP_FROM`
+- `RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
+- `SERPER_API_KEY`
+- `MAKCORPS_JWT_TOKEN`
+
+Behavior notes:
+
+- If `ANTHROPIC_API_KEY` is missing, itinerary generation falls back to local demo output.
+- If SMTP credentials are missing, email flows fail softly.
+- If Cloudinary keys are missing, upload signing returns a helpful error.
+- If `MONGODB_URI` is missing, parts of the app use demo-store fallbacks where implemented.
+
+## Local Setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Create local environment values
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Optional checks
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Optional seed script
 
-## Learn More
+```bash
+npm run db:seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Demo Accounts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The built-in demo store exposes these default credentials:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@tripsync.com` | `admin123` |
+| Explorer | `user@tripsync.com` | `user123` |
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The moderation flow in this repo is currently centered on `PENDING`, `ADMIN_REVIEW`, `LIVE`, and `REJECTED`.
+- The project is Vercel-friendly as long as the required environment variables are configured.
+- A few integrations include fallback/demo behavior so the UI is still explorable without every external service turned on.

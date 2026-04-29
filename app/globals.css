@@ -1,27 +1,122 @@
+@import "@fontsource/fraunces/latin.css";
+@import "@fontsource/plus-jakarta-sans/latin.css";
+@import "leaflet/dist/leaflet.css";
+@import "leaflet.markercluster/dist/MarkerCluster.css";
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-fraunces: "Fraunces";
+    --font-plus-jakarta: "Plus Jakarta Sans";
+    --background: 33 67% 96%;
+    --foreground: 215 17% 27%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 17% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 17% 27%;
+    --primary: 148 43% 18%;
+    --primary-foreground: 33 67% 96%;
+    --secondary: 34 31% 90%;
+    --secondary-foreground: 148 43% 18%;
+    --muted: 35 31% 90%;
+    --muted-foreground: 215 12% 45%;
+    --accent: 38 92% 51%;
+    --accent-foreground: 148 43% 18%;
+    --border: 34 23% 84%;
+    --input: 34 23% 84%;
+    --ring: 148 43% 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.08), transparent 28%),
+      radial-gradient(circle at 90% 0%, rgba(27, 67, 50, 0.08), transparent 24%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight text-tripsync-forest;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-tripsync-forest/10 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-tripsync-forest/70 backdrop-blur;
+  }
+
+  .glass-card {
+    @apply rounded-[28px] border border-white/50 bg-white/85 shadow-soft backdrop-blur;
+  }
+
+  .editorial-grid {
+    background-image:
+      linear-gradient(rgba(27, 67, 50, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27, 67, 50, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .travel-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-tripsync-forest/10 bg-tripsync-forest/5 px-3 py-1 text-sm font-medium text-tripsync-forest;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 1.5rem;
+  z-index: 0;
+}
+
+.tripsync-route-line {
+  filter: drop-shadow(0 12px 22px rgba(27, 67, 50, 0.18));
+  animation: tripsync-route-flow 10s linear infinite;
+}
+
+.tripsync-route-dots {
+  animation: tripsync-route-flow 14s linear infinite reverse;
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background: rgba(27, 67, 50, 0.15);
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background: #1b4332;
+  color: #fdf6ec;
+  font-weight: 700;
+}
+
+@keyframes tripsync-route-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -120;
   }
 }
