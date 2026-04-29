@@ -4,6 +4,7 @@ export const SITE_TAGLINE = "Sync Your Journey. Discover the Real City.";
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/explore", label: "Explore" },
+  { href: "/bookings", label: "Bookings" },
   { href: "/itinerary/generate", label: "AI Itinerary" },
   { href: "/submit", label: "Submit a Place" },
   { href: "/about", label: "About" },

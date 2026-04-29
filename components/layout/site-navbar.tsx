@@ -80,7 +80,7 @@ export function SiteNavbar() {
                 <Badge className="whitespace-nowrap" variant="ivory">{session.user.role}</Badge>
               ) : (
                 <Link
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-tripsync-amber/40 bg-tripsync-amber/15 px-4 py-2 text-sm font-semibold text-tripsync-forest transition hover:bg-tripsync-amber/30"
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-tripsync-amber/40 bg-tripsync-amber/15 px-3 py-1 text-sm font-medium text-tripsync-forest transition hover:bg-tripsync-amber/30"
                   href="/plus"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-tripsync-amber" />
@@ -98,7 +98,7 @@ export function SiteNavbar() {
           ) : (
             <>
               <Link
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-tripsync-amber/40 bg-tripsync-amber/15 px-4 py-2 text-sm font-semibold text-tripsync-forest transition hover:bg-tripsync-amber/30"
+                className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-tripsync-amber/40 bg-tripsync-amber/15 px-3 py-1 text-sm font-medium text-tripsync-forest transition hover:bg-tripsync-amber/30"
                 href="/plus"
               >
                 <Sparkles className="h-3.5 w-3.5 text-tripsync-amber" />
@@ -106,9 +106,6 @@ export function SiteNavbar() {
               </Link>
               <Link className="travel-pill" href="/login">
                 Sign in
-              </Link>
-              <Link href="/itinerary/generate">
-                <Button variant="accent">Generate a Trip</Button>
               </Link>
             </>
           )}
